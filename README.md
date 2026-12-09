@@ -41,10 +41,13 @@ ui/                        PySide6 页面与通用组件
   tasks.py                 后台任务执行器（线程池 + 请求序号回调）
   widgets.py               状态点、统计卡、Toast、会话标签、表单辅助等
 resources/templates/       PHP / JSP Payload 与加密片段
+resources/app.ico          应用图标（打包用）
 var/                       运行时数据库与日志（不纳入版本控制）
 data/                      旧版数据目录，仅用于迁移兼容（不纳入版本控制）
 env/                       本地虚拟环境（不纳入版本控制）
+release/                   打包输出：WebShellManager.exe + resources
 update.bat                 推送到 GitHub 的脚本
+build_exe.bat              打包 exe 的脚本
 ```
 
 ## 环境与启动
@@ -80,6 +83,17 @@ python main.py
   `base36.*`、`hex.*`。按加密链自动拼接到生成的 Shell 中。
 
 新增自定义模板时名称不能与加密片段冲突，也不能包含 `<>:"/\|?*` 等字符。
+
+## 打包为 exe
+
+```bat
+build_exe.bat
+```
+
+脚本使用 PyInstaller 生成单文件 `release\WebShellManager.exe`（含应用图标与模板副本），
+并把模板另复制一份到 `release\resources\templates` 便于查看。exe 可以单独分发：
+首次启动会在 exe 同目录创建 `var\webshelltool.db` 与日志，并把内置模板释放到
+`resources\templates`，之后可直接编辑或新增模板。PyInstaller 仅用于打包，未列入运行依赖。
 
 ## 截图
 
