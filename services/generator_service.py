@@ -21,10 +21,9 @@ from domain.configs import (
     EncryptionStep,
     GeneratorConfig,
 )
+from domain.paths import templates_dir
 
-TEMPLATE_DIR = (
-    Path(__file__).resolve().parents[1] / "resources" / "templates"
-)
+TEMPLATE_DIR = templates_dir()
 
 ENCRYPTION_FILES = {
     "AES-CBC": "AES-CBC.php",

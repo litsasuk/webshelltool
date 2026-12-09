@@ -13,13 +13,9 @@ from domain.configs import (
     SETTINGS_APP,
     SETTINGS_ORG,
 )
+from domain.paths import app_root, data_dir
 
-DEFAULT_LOG_PATH = str(
-    Path(__file__).resolve().parents[1]
-    / "var"
-    / "logs"
-    / "webshelltool.log"
-)
+DEFAULT_LOG_PATH = str(data_dir() / "logs" / "webshelltool.log")
 
 
 def _as_bool(value) -> bool:
@@ -58,10 +54,7 @@ class SettingsRepository:
             Path.home() / ".webshelltool" / "logs" / "webshelltool.log"
         )
         legacy_project_path = str(
-            Path(__file__).resolve().parents[1]
-            / "data"
-            / "logs"
-            / "webshelltool.log"
+            app_root() / "data" / "logs" / "webshelltool.log"
         )
         if (
             log.path in (old_default_path, legacy_project_path)

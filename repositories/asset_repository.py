@@ -10,8 +10,9 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 
 from domain.models import Asset, AssetStatus, ShellType
+from domain.paths import data_dir
 
-_DEFAULT_DB_PATH = Path(__file__).resolve().parents[1] / "var" / "webshelltool.db"
+_DEFAULT_DB_PATH = data_dir() / "webshelltool.db"
 
 
 def default_db_path() -> Path:
