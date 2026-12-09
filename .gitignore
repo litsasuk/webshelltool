@@ -11,4 +11,6 @@ data/
 .pytest_cache/
 build/
 dist/
+release/
 update.bat
+build_exe.bat
